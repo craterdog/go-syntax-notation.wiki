@@ -33,12 +33,12 @@ in one or more of the rule definitions—which is rarely required.
 
 Most terms—within a rule definition—can be constrained by one of the following
 cardinalities:
- * term{M} - Exactly M instances of the specified term.
- * term{M..N} - M to N instances of the specified term.
- * term{M..} - M or more instances of the specified term.
- * term* - Zero or more instances of the specified term.
- * term+ - One or more instances of the specified term.
- * term? - An optional term.
+ * `term{M}` - Exactly M instances of the specified term.
+ * `term{M..N}` - M to N instances of the specified term.
+ * `term{M..}` - M or more instances of the specified term.
+ * `term*` - Zero or more instances of the specified term.
+ * `term+` - One or more instances of the specified term.
+ * `term?` - An optional term.
 
 ### Expression Patterns
 Regular expression patterns are used by a scanner to generate the stream of
@@ -50,18 +50,18 @@ a rule within its pattern—but may specify the name of another regular expressi
 
 Regular expression patterns cannot be recursive, and the scanning of patterns
 is greedy and will match as many repeated token types as possible, unless the
-pattern contains the ANY intrinsic character.  Any spaces within a regular
+pattern contains the `ANY` intrinsic character.  Any spaces within a regular
 expression pattern are considered part of the regular expression and are _not_
 ignored.
 
 The following _intrinsic_ character types may be used within regular expression
 pattern declarations:
- * ANY - Any language specific character.
- * LOWER - Any language specific lowercase character.
- * UPPER - Any language specific uppercase character.
- * DIGIT - Any language specific digit.
- * CONTROL - Any environment specific (non-printable) control character.
- * EOL - The environment specific end-of-line character.
+ * `ANY` - Any language specific character.
+ * `LOWER` - Any language specific lowercase character.
+ * `UPPER` - Any language specific uppercase character.
+ * `DIGIT` - Any language specific digit.
+ * `CONTROL` - Any environment specific (non-printable) control character.
+ * `EOL` - The environment specific end-of-line character.
 
 The excluded "~" prefix within a regular expression pattern may only be
 prepended to a _filtered_ set of allowed characters.

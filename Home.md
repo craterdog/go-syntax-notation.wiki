@@ -68,8 +68,8 @@ prepended to a _filtered_ set of allowed characters.
 
 ### Getting Started
 Once you have defined your language using CDSN, this `github` project can be
-used to parse, validate and format a language syntax defined in a `Syntax.cdsn`
-file located in the root directory.
+used to parse, validate and format your language syntax defined in a
+`Syntax.cdsn` file located in the root directory.
 ```go
 import (
 	syn "github.com/craterdog/go-syntax-notation/v5"

@@ -9,10 +9,10 @@ for the grammatical rule definitions and
 [Regular Expressions Patterns (regex)](https://en.wikipedia.org/wiki/Regular_expression)
 for the primitive token definitions.
 
-This Go module combines these two representations into the Crater Dog Syntax
-Notation™ (CDSN) along with classes that can be used to parse, validate and
-format language grammars defined using CDSN.  CDSN is itself defined using CDSN
-like the famous M.C. Escher drawing of two hands.
+This `github` project combines these two representations into the Crater Dog
+Syntax Notation™ (CDSN) along with classes that can be used to parse, validate
+and format language grammars defined using CDSN.  CDSN is itself defined using
+CDSN like the famous M.C. Escher drawing of two hands.
 
 <img src="https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/TwoHands.jpg" width="60%">
 
@@ -65,6 +65,41 @@ pattern declarations:
 
 The excluded "~" prefix within a regular expression pattern may only be
 prepended to a _filtered_ set of allowed characters.
+
+### Getting Started
+Once you have defined your language using CDSN, this `github` project can be
+used to parse, validate and format a language syntax defined in a `Syntax.cdsn`
+file located in the root directory.
+```go
+import (
+	syn "github.com/craterdog/go-syntax-notation/v5"
+	osx "os"
+)
+
+// Read in the language syntax.
+var syntaxFile = "./Syntax.cdsn"
+var bytes, err = osx.ReadFile(syntaxFile)
+if err != nil {
+	panic(err)
+}
+var source = string(bytes)
+
+// Parse the language syntax into its abstract syntax tree (AST).
+var syntax = syn.ParseSource(source)
+
+// Validate the syntax tree.
+syn.ValidateSyntax(syntax)
+
+// Format the syntax tree.
+source = syn.FormatSyntax(syntax)
+
+// Write back out the canonically formatted syntax.
+bytes = []byte(source)
+err = osx.WriteFile(syntaxFile, bytes, 0644)
+if err != nil {
+	panic(err)
+}
+```
 
 To view examples of formal language grammars defined using CDSN—including CDSN
 itself—click on links listed in the side bar in the upper right corner [↗️](Home)

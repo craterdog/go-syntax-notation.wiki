@@ -6,7 +6,7 @@ meta-language that captures the rules for writing code using the programming
 language.  Traditionally, this formal meta-language has been something like
 [Extended Backus-Naur Form (EBNF)](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form)
 for the grammatical rule definitions and
-[Regular Expressions (Patterns)](https://en.wikipedia.org/wiki/Regular_expression)
+[Regular Expressions Patterns (regex)](https://en.wikipedia.org/wiki/Regular_expression)
 for the primitive token definitions.
 
 This Go module combines these two representations into the Crater Dog Syntax

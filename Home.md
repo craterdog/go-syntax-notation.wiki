@@ -105,3 +105,13 @@ To view examples of formal language grammars defined using CDSN—including CDSN
 itself—click on links listed in the side bar in the upper right corner [↗️](Home)
 of this page.
 
+### Under the Hood
+The package structure for this `github` project is as follows:
+![Package Structure](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Packages.jpg)
+
+The class model for the `grammar` package is:
+![Grammar Package](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Grammar.jpg)
+
+And the universal constructors and global functions for the `module` package are:
+![Module Package](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Module.jpg)
+

@@ -372,6 +372,21 @@
 							"width": 81,
 							"height": 33,
 							"text": "Filler"
+						},
+						{
+							"_type": "UMLTextBoxView",
+							"_id": "AAAAAAGThKEYDsSmOl8=",
+							"_parent": {
+								"$ref": "AAAAAAFF+qBtyKM79qY="
+							},
+							"lineColor": "#ffffff",
+							"fontColor": "#ffffff",
+							"font": "Arial;13;0",
+							"left": 32,
+							"top": 32,
+							"width": 81,
+							"height": 33,
+							"text": "Filler"
 						}
 					]
 				},

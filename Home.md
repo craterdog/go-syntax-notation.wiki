@@ -72,33 +72,26 @@ used to parse, validate and format your language syntax defined in a
 `Syntax.cdsn` file located in the root directory.
 ```go
 import (
-	syn "github.com/craterdog/go-syntax-notation/v5"
+	uti "github.com/craterdog/go-missing-utilities/v2"
+	not "github.com/craterdog/go-syntax-notation/v5"
 	osx "os"
 )
 
 // Read in the language syntax.
 var syntaxFile = "./Syntax.cdsn"
-var bytes, err = osx.ReadFile(syntaxFile)
-if err != nil {
-	panic(err)
-}
-var source = string(bytes)
+var source = uti.ReadFile(syntaxFile)
 
 // Parse the language syntax into its abstract syntax tree (AST).
-var syntax = syn.ParseSource(source)
+var syntax = not.ParseSource(source)
 
 // Validate the syntax tree.
-syn.ValidateSyntax(syntax)
+not.ValidateSyntax(syntax)
 
 // Format the syntax tree.
-source = syn.FormatSyntax(syntax)
+source = not.FormatSyntax(syntax)
 
 // Write back out the canonically formatted syntax.
-bytes = []byte(source)
-err = osx.WriteFile(syntaxFile, bytes, 0644)
-if err != nil {
-	panic(err)
-}
+uti.WriteFile(syntaxFile, source)
 ```
 
 To view examples of formal language grammars defined using CDSN—including CDSN
@@ -112,6 +105,6 @@ The package structure for this `github` project is as follows:
 The class model for the `grammar` package is:
 ![Grammar Package](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Grammar.jpg)
 
-And the universal constructors and global functions for the `module` package are:
+And the default constructors and global functions for the `module` package are:
 ![Module Package](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Module.jpg)
 

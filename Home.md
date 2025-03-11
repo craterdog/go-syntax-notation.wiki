@@ -1,4 +1,4 @@
-<img src="https://craterdog.com/images/CraterDog.png" width="50%">
+<img src="https://craterdog.com/images/CraterDog.png" width="30%">
 
 ### Overview
 When defining a programming language a developer often uses a formal

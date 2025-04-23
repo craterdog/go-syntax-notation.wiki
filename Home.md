@@ -11,7 +11,7 @@ for the primitive token definitions.
 
 This `github` project combines these two representations into the Crater Dog
 Syntax Notation™ (CDSN) along with classes that can be used to parse, validate
-and format language grammars defined using CDSN.  CDSN is itself defined using
+and format language grammars defined using CDSN.  CDSN itself is defined using
 CDSN like the famous M.C. Escher drawing of two hands.
 
 <img src="https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/TwoHands.jpg" width="60%">
@@ -21,24 +21,74 @@ expression patterns_.
 
 ### Rule Definitions
 Rule definitions are used by a parser when parsing a stream of tokens—each
-associated with a regular expression pattern.  A rule name begins with an
-_uppercase_ letter.  The rule definition itself may specify the names of regular
-expression patterns or other rules and are matched by the parser in the order
-listed in the CDSN syntax file.
+associated with a particular regular expression pattern.  Each rule name begins
+with an _uppercase_ letter.  The rule definition itself may specify the names of
+specific regular expression patterns or of other rules.  The matching of rules
+by the parser is done in the order the rules are listed in the CDSN syntax file.
 
-A rule definition may also be directly or indirectly recursive.  The sequence of
-terms within in a rule definition may be separated by spaces which are ignored
-by the parser.  Newlines are also ignored unless explicitly specified as terms
-in one or more of the rule definitions—which is rarely required.
+Rule definitions may be either single (inline) definitions or multiline
+(multiple choice) definitions where each choice references a single rule or
+expression.  For example:
+```
+$Collection: "[" Item* "]"  ! An inline definition.
 
-Most terms—within a rule definition—can be constrained by one of the following
-cardinalities:
+$Item:
+    Association  ! The first choice rule.
+	Value  ! The second choice rule.
+
+$Association: symbol ":" Value  ! Another inline definition.
+
+$Value:
+    number  ! The first choice expression.
+	symbol  ! The second choice expression.
+	string  ! The third choice expression.
+```
+Notes may be appended to any inline rule definition or any multiline choice
+by prefixing the note with a "! " string.
+
+*A multiline rule definition cannot mix rules and expressions in its choice
+list.*
+
+An inline rule definition may be directly or indirectly recursive as long as the
+recursion is not "left-recursive" for example:
+```
+$Expression: Number "+" Expression  ! This is right recursive - OK.
+
+$Expression: Expression "+" Number  ! This is left recursive - BAD.
+```
+
+The stream of tokens that are processed by the parser will generally contain
+both *space* and *newline* tokens.  By default, these are ignored by the parser.
+Sometimes, however, it may be useful to allow newline tokens in a language
+grammar, but this must be done **very** carefully.  Each newline specified in a
+grammar rule definition must follow a delimiter token in the token stream.
+
+This approach is useful for defining multiline lists or procedures without the
+need for a comma or semicolon token separating each line.  The example links
+listed in the side bar in the upper right corner [↗️](Home) of this page
+demonstrate how to do this.
+
+Most of the terms—within an inline rule definition—can be constrained by one of
+the following cardinalities:
  * `term{M}` - Exactly M instances of the specified term.
  * `term{M..N}` - M to N instances of the specified term.
  * `term{M..}` - M or more instances of the specified term.
  * `term*` - Zero or more instances of the specified term.
  * `term+` - One or more instances of the specified term.
  * `term?` - An optional term.
+
+Note that unlike some language specification notations, the terms in an inline
+rule definition cannot be grouped within parentheses.  Instead the grouping must
+be defined as another inline rule and referenced as such.  For example:
+```
+$Catalog: "[" (symbol ":" Value)+ "]"  ! This is NOT allowed.
+
+$Catalog: "[" Association+ "]"  ! This IS allowed.
+
+$Association: symbol ":" Value
+```
+This approach makes the language specification easier to read and the parser
+implementation simpler and faster.
 
 ### Expression Patterns
 Regular expression patterns are used by a scanner to generate the stream of

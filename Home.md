@@ -58,7 +58,7 @@ $Expression: Expression "+" Number  ! This is left recursive - BAD.
 ```
 
 The stream of tokens that are processed by the parser will generally contain
-both *space* and *newline* tokens.  By default, these are ignored by the parser.
+both _space_ and _newline_ tokens.  By default, these are ignored by the parser.
 Sometimes, however, it may be useful to allow newline tokens in a language
 grammar, but this must be done **very** carefully.  Each newline specified in a
 grammar rule definition must follow a delimiter token in the token stream.
@@ -79,7 +79,7 @@ the following cardinalities:
 
 Note that unlike some language specification notations, the terms in an inline
 rule definition cannot be grouped within parentheses.  Instead the grouping must
-be defined as another inline rule and referenced as such.  For example:
+be factored out as another inline rule and referenced as such.  For example:
 ```
 $Catalog: "[" (symbol ":" Value)+ "]"  ! This is NOT allowed.
 
@@ -87,25 +87,19 @@ $Catalog: "[" Association+ "]"  ! This IS allowed.
 
 $Association: symbol ":" Value
 ```
-This approach makes the language specification easier to read and the parser
-implementation simpler and faster.
+The approach makes a language specification easier to read and the parser
+implementation for it simpler and faster.
 
 ### Expression Patterns
-Regular expression patterns are used by a scanner to generate the stream of
-tokens—matching the patterns—which are then processed by a parser.  Each regular
+Regular expression patterns are used by a scanner—that scans the source text—to
+generate a stream of tokens which are then processed by the parser. Each regular
 expression name begins with a _lowercase_ letter.
 
 Unlike rule definitions, a regular expression pattern cannot specify the name of
-a rule within its pattern—but may specify the name of another regular expression.
+a rule within its pattern—but may specify the names of other regular expressions
+or any of the _intrinsic_ character types.
 
-Regular expression patterns cannot be recursive, and the scanning of patterns
-is greedy and will match as many repeated token types as possible, unless the
-pattern contains the `ANY` intrinsic character.  Any spaces within a regular
-expression pattern are considered part of the regular expression and are _not_
-ignored.
-
-The following _intrinsic_ character types may be used within regular expression
-pattern declarations:
+The following intrinsic character types are supported:
  * `ANY` - Any language specific character.
  * `LOWER` - Any language specific lowercase character.
  * `UPPER` - Any language specific uppercase character.
@@ -113,8 +107,14 @@ pattern declarations:
  * `CONTROL` - Any environment specific (non-printable) control character.
  * `EOL` - The environment specific end-of-line character.
 
-The excluded "~" prefix within a regular expression pattern may only be
-prepended to a _filtered_ set of allowed characters.
+Regular expression patterns cannot be recursive.  The scanning of patterns is
+_greedy_ and will match as many repeated token types as possible, unless the
+pattern contains the `ANY` intrinsic character type.  Spaces within a regular
+expression pattern are considered part of the regular expression and are _not_
+ignored.
+
+A "~" prefix may be prepended to a _filtered_ set of allowed characters stating
+that those characters should be excluded rather than included in the pattern.
 
 ### Getting Started
 Once you have defined your language using CDSN, this `github` project can be

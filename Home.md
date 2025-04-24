@@ -20,11 +20,13 @@ A full language syntax consists of a set of _rule definitions_ and _regular
 expression patterns_.
 
 ### Rule Definitions
-Rule definitions are used by a parser when parsing a stream of tokens—each
-associated with a particular regular expression pattern.  Each rule name begins
-with an _uppercase_ letter.  The rule definition itself may specify the names of
-specific regular expression patterns or of other rules.  The matching of rules
-by the parser is done in the order the rules are listed in the CDSN syntax file.
+Rule definitions are used by a
+[parser](https://en.wikipedia.org/wiki/Parsing#Parser)
+when parsing a stream of tokens—each associated with a particular regular
+expression pattern.  Each rule name begins with an _uppercase_ letter.  The rule
+definition itself may specify the names of specific regular expression patterns
+or of other rules.  The matching of rules by the parser is done in the order the
+rules are listed in the CDSN syntax file.
 
 Rule definitions may be either single (inline) definitions or multiline
 (multiple choice) definitions where each choice references a single rule or
@@ -91,13 +93,35 @@ The approach makes a language specification easier to read and the parser
 implementation for it simpler and faster.
 
 ### Expression Patterns
-Regular expression patterns are used by a scanner—that scans the source text—to
-generate a stream of tokens which are then processed by the parser. Each regular
-expression name begins with a _lowercase_ letter.
+Regular expression patterns are used by a
+[scanner](https://en.wikipedia.org/wiki/Lexical_analysis)—that scans the source
+text—to generate a stream of tokens which are then processed by the parser. Each
+regular expression name begins with a _lowercase_ letter.  The syntax used by
+CDSN for specifying regular expression patterns is a greatly simplified version
+of the commonly used definition stated
+[here](https://en.wikipedia.org/wiki/Regular_expression).
 
-Unlike rule definitions, a regular expression pattern cannot specify the name of
-a rule within its pattern—but may specify the names of other regular expressions
-or any of the _intrinsic_ character types.
+Here are some typical examples:
+```
+$angle: '~' ('0' | amplitude | "pi" | 'π' | "tau" | 'τ')
+
+$quote: '"' character* '"'
+
+$character: escape | ~['"' CONTROL]
+
+$escape: '\' (unicode | ['a' 'b' 'f' 'n' 'r' 't' 'v' '"' '\'])
+
+$unicode: 'U' base16{4..8}
+
+$base16: ['0'..'9'] | ['a'..'f']
+
+```
+Notice that unlike a rule definition, a regular expression pattern may contain
+parentheses denoting precedence and a "|" character for separating alternatives.
+
+A regular expression pattern cannot specify the name of a rule within its
+pattern—but may specify the names of other regular expressions, quoted text
+strings or glyph characters, or any of the _intrinsic_ character types.
 
 The following intrinsic character types are supported:
  * `ANY` - Any language specific character.
@@ -107,18 +131,20 @@ The following intrinsic character types are supported:
  * `CONTROL` - Any environment specific (non-printable) control character.
  * `EOL` - The environment specific end-of-line character.
 
-Regular expression patterns cannot be recursive.  The scanning of patterns is
+Regular expression patterns cannot be recursive.  The scanning of a pattern is
 _greedy_ and will match as many repeated token types as possible, unless the
 pattern contains the `ANY` intrinsic character type.  Spaces within a regular
 expression pattern are considered part of the regular expression and are _not_
 ignored.
 
-A "~" prefix may be prepended to a _filtered_ set of allowed characters stating
-that those characters should be excluded rather than included in the pattern.
+Square brackets are used to enclose a _filtered_ set of allowed characters or
+ranges of characters.  A "~" prefix may be prepended to a filtered set stating
+that those characters should instead be excluded rather than included in the
+pattern.
 
 ### Getting Started
 Once you have defined your language using CDSN, this `github` project can be
-used to parse, validate and format your language syntax defined in a
+used to parse, validate and canonically format your language syntax defined in a
 `Syntax.cdsn` file located in the root directory.
 ```go
 import (

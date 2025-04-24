@@ -146,6 +146,7 @@ pattern.
 Once you have defined your language using CDSN, this `github` project can be
 used to parse, validate and canonically format your language syntax defined in a
 `Syntax.cdsn` file located in the root directory.
+
 ![Syntax Notation](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Syntax%20Notation.jpg)
 
 Start with the following code to get started:
@@ -179,11 +180,14 @@ of this page.
 
 ### Under the Covers
 The package structure for this `github` project is as follows:
+
 ![Package Structure](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Packages.jpg)
 
 The class model for the `grammar` package is:
+
 ![Grammar Package](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Grammar.jpg)
 
 And the default constructors and global functions for the `module` package are:
+
 ![Module Package](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Module.jpg)
 

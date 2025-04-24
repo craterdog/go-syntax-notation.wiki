@@ -9,10 +9,10 @@ for the grammatical rule definitions and
 [Regular Expressions Patterns (regex)](https://en.wikipedia.org/wiki/Regular_expression)
 for the primitive token definitions.
 
-This `github` project combines these two representations into the Crater Dog
-Syntax Notation™ (CDSN) along with classes that can be used to parse, validate
-and format language grammars defined using CDSN.  CDSN itself is defined using
-CDSN like the famous M.C. Escher drawing of two hands.
+This `github` project combines simplified versions of these two representations
+into the _Crater Dog Syntax Notation™_ (CDSN) along with classes that can be
+used to parse, validate and reformat language grammars defined using CDSN.  CDSN
+itself is defined using CDSN like the famous M.C. Escher drawing of two hands.
 
 <img src="https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Two%20Hands.jpg" width="60%">
 

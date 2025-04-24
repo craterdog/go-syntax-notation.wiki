@@ -34,14 +34,14 @@ $Collection: "[" Item* "]"  ! An inline definition.
 
 $Item:
     Association  ! The first choice rule.
-	Value  ! The second choice rule.
+    Value  ! The second choice rule.
 
 $Association: symbol ":" Value  ! Another inline definition.
 
 $Value:
     number  ! The first choice expression.
-	symbol  ! The second choice expression.
-	string  ! The third choice expression.
+    symbol  ! The second choice expression.
+    string  ! The third choice expression.
 ```
 Notes may be appended to any inline rule definition or any multiline choice
 by prefixing the note with a "! " string.
@@ -122,9 +122,9 @@ used to parse, validate and format your language syntax defined in a
 `Syntax.cdsn` file located in the root directory.
 ```go
 import (
-	uti "github.com/craterdog/go-missing-utilities/v2"
-	not "github.com/craterdog/go-syntax-notation/v6"
-	osx "os"
+    uti "github.com/craterdog/go-missing-utilities/v2"
+    not "github.com/craterdog/go-syntax-notation/v6"
+    osx "os"
 )
 
 // Read in the language syntax.

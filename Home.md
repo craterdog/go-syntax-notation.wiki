@@ -79,8 +79,8 @@ of literal strings—can be constrained by one of the following cardinalities:
  * `term+` - One or more instances of the specified term.
  * `term?` - An optional term.
 
-⚠️  Note that unlike some language specification notations, the terms in an inline
-rule definition cannot be grouped within parentheses.  Instead the grouping must
+⚠️  Unlike some language specification notations, the terms in an inline rule
+definition cannot be grouped within parentheses.  Instead the grouping must
 be factored out as another inline rule and referenced as such.  For example:
 ```
 $Catalog: "[" (symbol ":" Value)+ "]"  ! This is NOT allowed.

@@ -16,6 +16,7 @@ itself is defined using CDSN like the famous M.C. Escher drawing of two hands.
 
 <img src="https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Two%20Hands.jpg" width="60%">
 
+
 A full language syntax consists of a set of _rule definitions_ and _regular
 expression patterns_.
 

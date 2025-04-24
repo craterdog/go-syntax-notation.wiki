@@ -14,7 +14,7 @@ Syntax Notation™ (CDSN) along with classes that can be used to parse, validate
 and format language grammars defined using CDSN.  CDSN itself is defined using
 CDSN like the famous M.C. Escher drawing of two hands.
 
-<img src="https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/TwoHands.jpg" width="60%">
+<img src="https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Two%20Hands.jpg" width="60%">
 
 A full language syntax consists of a set of _rule definitions_ and _regular
 expression patterns_.
@@ -146,6 +146,9 @@ pattern.
 Once you have defined your language using CDSN, this `github` project can be
 used to parse, validate and canonically format your language syntax defined in a
 `Syntax.cdsn` file located in the root directory.
+![Package Structure](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Packages.jpg)
+
+Start with the following code to get started:
 ```go
 import (
     uti "github.com/craterdog/go-missing-utilities/v2"

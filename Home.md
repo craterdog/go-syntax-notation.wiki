@@ -48,8 +48,8 @@ $Value:
 Notes may be appended to any inline rule definition or any multiline choice
 by prefixing the note with a "! " string.
 
-*A multiline rule definition cannot mix rules and expressions in its choice
-list.*
+⚠️  A multiline rule definition cannot mix rules and expressions in its choice
+list.
 
 An inline rule definition may be directly or indirectly recursive as long as the
 recursion is not "left-recursive" for example:
@@ -79,7 +79,7 @@ of literal strings—can be constrained by one of the following cardinalities:
  * `term+` - One or more instances of the specified term.
  * `term?` - An optional term.
 
-Note that unlike some language specification notations, the terms in an inline
+⚠️  Note that unlike some language specification notations, the terms in an inline
 rule definition cannot be grouped within parentheses.  Instead the grouping must
 be factored out as another inline rule and referenced as such.  For example:
 ```

@@ -149,7 +149,7 @@ used to parse, validate and canonically format your language syntax defined in a
 
 ![Syntax Notation](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Syntax%20Notation.jpg)
 
-Start with the following code to get started:
+Start with the following code to get going:
 ```go
 import (
     uti "github.com/craterdog/go-missing-utilities/v2"

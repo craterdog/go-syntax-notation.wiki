@@ -70,8 +70,8 @@ need for a comma or semicolon token separating each line.  The example links
 listed in the side bar in the upper right corner [↗️](Home) of this page
 demonstrate how to do this.
 
-Most of the terms—within an inline rule definition—can be constrained by one of
-the following cardinalities:
+Most of the types of terms within an inline rule definition—with the exception
+of literal strings—can be constrained by one of the following cardinalities:
  * `term{M}` - Exactly M instances of the specified term.
  * `term{M..N}` - M to N instances of the specified term.
  * `term{M..}` - M or more instances of the specified term.
@@ -87,7 +87,7 @@ $Catalog: "[" (symbol ":" Value)+ "]"  ! This is NOT allowed.
 
 $Catalog: "[" Association+ "]"  ! This IS allowed.
 
-$Association: symbol ":" Value
+$Association: symbol ":" Value  ! This rule has been factored out.
 ```
 The approach makes a language specification easier to read and the parser
 implementation for it simpler and faster.

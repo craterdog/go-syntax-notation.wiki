@@ -143,11 +143,13 @@ that those characters should instead be excluded rather than included in the
 pattern.
 
 ### Getting Started
-Once you have defined your language using CDSN, this `github` project can be
-used to parse, validate and canonically format your language syntax defined in a
-`Syntax.cdsn` file located in the root directory.
+Before you can take advantage of any automatic code generation you will need to
+define a `Syntax.cdsn` file containing the syntax definition for your language.
 
-![Syntax Notation](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Syntax%20Notation.jpg)
+![Syntax Formatting](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Syntax%20Formatting.jpg)
+
+Once you have defined your syntax definition in a `Syntax.cdsn` file, this
+project can be used to parse, validate and reformat it.
 
 Start with the following code to get going:
 ```go

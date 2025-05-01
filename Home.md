@@ -144,11 +144,11 @@ pattern.
 
 ### Getting Started
 Before you can take advantage of any automatic code generation you will need to
-define a `Syntax.cdsn` file containing the syntax definition for your language.
+define a `syntax.cdsn` file containing the syntax definition for your language.
 
 ![Syntax Formatting](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Syntax%20Formatting.jpg)
 
-Once you have defined your syntax definition in a `Syntax.cdsn` file, this
+Once you have defined your syntax definition in a `syntax.cdsn` file, this
 project can be used to parse, validate and reformat it.
 
 Start with the following code to get going:
@@ -160,7 +160,7 @@ import (
 )
 
 // Read in the language syntax.
-var syntaxFile = "./Syntax.cdsn"
+var syntaxFile = "./syntax.cdsn"
 var source = uti.ReadFile(syntaxFile)
 
 // Parse the language syntax into its abstract syntax tree (AST).

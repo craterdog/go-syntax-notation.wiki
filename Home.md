@@ -154,8 +154,8 @@ project can be used to parse, validate and reformat it.
 Start with the following code to get going:
 ```go
 import (
-    uti "github.com/craterdog/go-missing-utilities/v2"
-    not "github.com/craterdog/go-syntax-notation/v6"
+    uti "github.com/craterdog/go-missing-utilities/v7"
+    not "github.com/craterdog/go-syntax-notation/v7"
     osx "os"
 )
 

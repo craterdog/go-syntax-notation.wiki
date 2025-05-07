@@ -29,14 +29,15 @@ or of other rules.  The matching of rules by the parser is done in the order the
 rules are listed in the CDSN syntax file.
 
 Rule definitions may be either single (inline) definitions or multiline
-(multiple choice) definitions where each choice references a single rule or
-expression.  For example:
+(multiple choice) definitions where each choice references a single rule name,
+expression name, or literal string.  For example:
 ```
 $Collection: "[" Item* "]"  ! An inline definition.
 
 $Item:
     Association  ! The first choice rule.
     Value  ! The second choice rule.
+    Keyword  ! The third choice rule.
 
 $Association: symbol ":" Value  ! Another inline definition.
 
@@ -44,12 +45,17 @@ $Value:
     number  ! The first choice expression.
     symbol  ! The second choice expression.
     string  ! The third choice expression.
+
+$Keyword:
+    "true"  ! The first choice literal string.
+    "false"  ! The second choice literal string.
+
 ```
 Notes may be appended to any inline rule definition or any multiline choice
 by prefixing the note with a "! " string.
 
-⚠️  A multiline rule definition cannot mix rules and expressions in its choice
-list.
+⚠️  A multiline rule definition cannot _mix_ rule names, expression names, and
+literal strings in its choice list.
 
 An inline rule definition may be directly or indirectly recursive as long as the
 recursion is not "left-recursive" for example:

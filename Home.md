@@ -14,7 +14,7 @@ into the _Crater Dog Syntax Notation™_ (CDSN) along with classes that can be
 used to parse, validate and reformat language grammars defined using CDSN.  CDSN
 itself is defined using CDSN like the famous M.C. Escher drawing of two hands.
 
-<img src="https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Two%20Hands.jpg" width="60%"><p>
+<img src="https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/TwoHands.jpg" width="60%"><p>
 
 A full language syntax consists of a set of _rule definitions_ and _regular
 expression patterns_.
@@ -169,7 +169,7 @@ to make it easier to follow.
 Before you can take advantage of any automatic code generation you will need to
 define a `syntax.cdsn` file containing the syntax definition for your language.
 
-![Syntax Reformatting](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Syntax%20Reformatting.jpg)
+![Syntax Reformatting](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/SyntaxReformatting.jpg)
 
 Once you have defined your syntax definition in a `syntax.cdsn` file, this
 project can be used to parse, validate and reformat it.
@@ -205,13 +205,13 @@ of this page.
 ### Under the Covers
 The package structure for this `github` project is as follows:
 
-![Package Structure](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Packages.jpg)
+![Package Structure](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/PackageModel.jpg)
 
 The class model for the `grammar` package is:
 
-![Grammar Package](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Grammar.jpg)
+![Grammar Package](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/GrammarClassModel.jpg)
 
 And the default constructors and global functions for the `module` package are:
 
-![Module Package](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/Module.jpg)
+![Module Package](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/ModuleClassModel.jpg)
 

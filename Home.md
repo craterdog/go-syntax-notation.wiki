@@ -17,7 +17,15 @@ itself is defined using CDSN like the famous M.C. Escher drawing of two hands.
 <img src="https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/TwoHands.jpg" width="60%"><p>
 
 A full language syntax consists of a set of _rule definitions_ and _regular
-expression patterns_.
+expression patterns_ and _expression fragments_ captured in a `syntax.cdsn` file
+as demonstrated
+[here](https://github.com/craterdog/go-syntax-notation/blob/main/v7/testdata/full.cdsn).
+
+The following diagram demonstrates how the key components of this project
+interact to parse, validate and format a language syntax captured in a
+`syntax.cdsn` file:
+
+![Syntax Reformatting](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/SyntaxReformatting.jpg)
 
 ### Rule Definitions
 Rule definitions are used by a
@@ -168,8 +176,6 @@ to make it easier to follow.
 ### Getting Started
 Before you can take advantage of any automatic code generation you will need to
 define a `syntax.cdsn` file containing the syntax definition for your language.
-
-![Syntax Reformatting](https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/SyntaxReformatting.jpg)
 
 Once you have defined your syntax definition in a `syntax.cdsn` file, this
 project can be used to parse, validate and reformat it.

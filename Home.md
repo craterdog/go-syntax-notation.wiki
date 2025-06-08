@@ -148,6 +148,26 @@ ranges of characters.  A "~" prefix may be prepended to a filtered set stating
 that those characters should instead be excluded rather than included in the
 pattern.
 
+### Expression Fragments
+Often the same part of a regular expression is used in multiple regular
+expressions.  When this happens it is better to separate out that fragment of
+the expressions into its own definition.  Each expression fragment name is all
+_uppercase_ letters, just like the names of intrinsic expressions.  And like the
+intrinsic expressions they cannot be used in rule definitions, only in other
+expression definitions.
+
+Here is a quick example showing an expression and its fragments and intrinsics:
+```
+$literal: '"' (ESCAPE | ~['"' CONTROL])+ '"'
+
+$BASE16: ['0'..'9' 'a'..'f']
+
+$ESCAPE: '\' (UNICODE | ['a' 'b' 'f' 'n' 'r' 't' 'v' '"' '\'])
+
+$UNICODE: ('x' BASE16{2}) | ('u' BASE16{4}) | ('U' BASE16{8})
+
+```
+
 ### Getting Started
 Before you can take advantage of any automatic code generation you will need to
 define a `syntax.cdsn` file containing the syntax definition for your language.
@@ -162,7 +182,6 @@ Start with the following code to get going:
 import (
     uti "github.com/craterdog/go-missing-utilities/v7"
     not "github.com/craterdog/go-syntax-notation/v7"
-    osx "os"
 )
 
 // Read in the language syntax.

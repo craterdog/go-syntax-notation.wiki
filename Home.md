@@ -113,13 +113,7 @@ $angle: '~' ('0' | amplitude | "pi" | 'π' | "tau" | 'τ')
 
 $quote: '"' character* '"'
 
-$character: escape | ~['"' CONTROL]
-
-$escape: '\' (unicode | ['a' 'b' 'f' 'n' 'r' 't' 'v' '"' '\'])
-
-$unicode: 'U' base16{4..8}
-
-$base16: ['0'..'9'] | ['a'..'f']
+$character: ESCAPE | ~['"' CONTROL]
 
 ```
 Notice that unlike a rule definition, a regular expression pattern may contain
@@ -158,7 +152,7 @@ expression definitions.
 
 Here is a quick example showing an expression and its fragments and intrinsics:
 ```
-$literal: '"' (ESCAPE | ~['"' CONTROL])+ '"'
+$character: ESCAPE | ~['"' CONTROL]
 
 $BASE16: ['0'..'9' 'a'..'f']
 
@@ -167,6 +161,9 @@ $ESCAPE: '\' (UNICODE | ['a' 'b' 'f' 'n' 'r' 't' 'v' '"' '\'])
 $UNICODE: ('x' BASE16{2}) | ('u' BASE16{4}) | ('U' BASE16{8})
 
 ```
+Note that expression patterns and expression fragments are actually defined in
+separate sections of the `syntax.cdsn` file, but shown together in the example
+to make it easier to follow.
 
 ### Getting Started
 Before you can take advantage of any automatic code generation you will need to

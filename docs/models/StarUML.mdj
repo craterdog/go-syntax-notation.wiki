@@ -3000,25 +3000,23 @@
 									},
 									"name": "rule",
 									"type": "<RuleName>Like"
-								}
-							],
-							"isAbstract": true
-						},
-						{
-							"_type": "UMLOperation",
-							"_id": "AAAAAAGTgz0rXoIfrBU=",
-							"_parent": {
-								"$ref": "AAAAAAGTgzXIEoG54+Y="
-							},
-							"name": "Process<RuleName>Slot",
-							"parameters": [
+								},
 								{
 									"_type": "UMLParameter",
-									"_id": "AAAAAAGTgz0rXoIgbns=",
+									"_id": "AAAAAAGXVM9Dh+oKbSo=",
 									"_parent": {
-										"$ref": "AAAAAAGTgz0rXoIfrBU="
+										"$ref": "AAAAAAGTgzhcj4H2BZU="
 									},
-									"name": "slot",
+									"name": "index",
+									"type": "uint"
+								},
+								{
+									"_type": "UMLParameter",
+									"_id": "AAAAAAGXVM+DTOs8gnY=",
+									"_parent": {
+										"$ref": "AAAAAAGTgzhcj4H2BZU="
+									},
+									"name": "count",
 									"type": "uint"
 								}
 							],
@@ -3040,6 +3038,53 @@
 									},
 									"name": "rule",
 									"type": "<RuleName>Like"
+								},
+								{
+									"_type": "UMLParameter",
+									"_id": "AAAAAAGXVM76M+lgD0E=",
+									"_parent": {
+										"$ref": "AAAAAAGTgzycYIIU3EU="
+									},
+									"name": "index",
+									"type": "uint"
+								},
+								{
+									"_type": "UMLParameter",
+									"_id": "AAAAAAGXVM9WN+qSP70=",
+									"_parent": {
+										"$ref": "AAAAAAGTgzycYIIU3EU="
+									},
+									"name": "count",
+									"type": "uint"
+								}
+							],
+							"isAbstract": true
+						},
+						{
+							"_type": "UMLOperation",
+							"_id": "AAAAAAGTgz0rXoIfrBU=",
+							"_parent": {
+								"$ref": "AAAAAAGTgzXIEoG54+Y="
+							},
+							"name": "Process<RuleName>Slot",
+							"parameters": [
+								{
+									"_type": "UMLParameter",
+									"_id": "AAAAAAGXVM+pnuvl4WQ=",
+									"_parent": {
+										"$ref": "AAAAAAGTgz0rXoIfrBU="
+									},
+									"name": "rule",
+									"type": "<RuleName>Like"
+								},
+								{
+									"_type": "UMLParameter",
+									"_id": "AAAAAAGXVM+5kOzSJvw=",
+									"_parent": {
+										"$ref": "AAAAAAGTgz0rXoIfrBU="
+									},
+									"name": "slot",
+									"type": "uint"
 								}
 							],
 							"isAbstract": true
@@ -4849,7 +4894,7 @@
 											"font": "Arial;13;0",
 											"left": 557,
 											"top": 477,
-											"width": 311,
+											"width": 403.41943359375,
 											"height": 13,
 											"text": "«interface»"
 										},
@@ -4863,7 +4908,7 @@
 											"font": "Arial;13;3",
 											"left": 557,
 											"top": 492,
-											"width": 311,
+											"width": 403.41943359375,
 											"height": 13,
 											"text": "Methodical"
 										},
@@ -4901,7 +4946,7 @@
 									"font": "Arial;13;0",
 									"left": 552,
 									"top": 472,
-									"width": 321,
+									"width": 413.41943359375,
 									"height": 38,
 									"stereotypeLabel": {
 										"$ref": "AAAAAAGTgzYMMoHAw6E="
@@ -4956,7 +5001,7 @@
 											"font": "Arial;13;2",
 											"left": 557,
 											"top": 515,
-											"width": 335,
+											"width": 427.41943359375,
 											"height": 13,
 											"text": "+Process<TokenType>(tokenValue: string)",
 											"horizontalAlignment": 0
@@ -4974,27 +5019,9 @@
 											"font": "Arial;13;2",
 											"left": 557,
 											"top": 530,
-											"width": 335,
+											"width": 427.41943359375,
 											"height": 13,
-											"text": "+Preprocess<RuleName>(rule: <RuleName>Like)",
-											"horizontalAlignment": 0
-										},
-										{
-											"_type": "UMLOperationView",
-											"_id": "AAAAAAGTgz0rZ4Ikyiw=",
-											"_parent": {
-												"$ref": "AAAAAAGTgzYMMoHFABs="
-											},
-											"model": {
-												"$ref": "AAAAAAGTgz0rXoIfrBU="
-											},
-											"fillColor": "#ffd8ff",
-											"font": "Arial;13;2",
-											"left": 557,
-											"top": 545,
-											"width": 335,
-											"height": 13,
-											"text": "+Process<RuleName>Slot(slot: uint)",
+											"text": "+Preprocess<RuleName>(rule: <RuleName>Like, index: uint, count: uint)",
 											"horizontalAlignment": 0
 										},
 										{
@@ -5009,10 +5036,28 @@
 											"fillColor": "#ffd8ff",
 											"font": "Arial;13;2",
 											"left": 557,
-											"top": 560,
-											"width": 335,
+											"top": 545,
+											"width": 427.41943359375,
 											"height": 13,
-											"text": "+Postprocess<RuleName>(rule: <RuleName>Like)",
+											"text": "+Postprocess<RuleName>(rule: <RuleName>Like, index: uint, count: uint)",
+											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLOperationView",
+											"_id": "AAAAAAGTgz0rZ4Ikyiw=",
+											"_parent": {
+												"$ref": "AAAAAAGTgzYMMoHFABs="
+											},
+											"model": {
+												"$ref": "AAAAAAGTgz0rXoIfrBU="
+											},
+											"fillColor": "#ffd8ff",
+											"font": "Arial;13;2",
+											"left": 557,
+											"top": 560,
+											"width": 427.41943359375,
+											"height": 13,
+											"text": "+Process<RuleName>Slot(rule: <RuleName>Like, slot: uint)",
 											"horizontalAlignment": 0
 										}
 									],
@@ -5020,7 +5065,7 @@
 									"font": "Arial;13;0",
 									"left": 552,
 									"top": 510,
-									"width": 345,
+									"width": 437.41943359375,
 									"height": 68
 								},
 								{
@@ -5063,7 +5108,7 @@
 							"containerChangeable": true,
 							"left": 552,
 							"top": 472,
-							"width": 345,
+							"width": 437.41943359375,
 							"height": 106,
 							"stereotypeDisplay": "decoration-label",
 							"nameCompartment": {
@@ -8772,7 +8817,7 @@
 								"$ref": "AAAAAAGThHqEEU8/i8Q="
 							},
 							"lineStyle": 1,
-							"points": "693:615;706:578"
+							"points": "703:615;730:578"
 						},
 						{
 							"_type": "UMLTextBoxView",

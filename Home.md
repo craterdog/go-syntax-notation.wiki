@@ -19,7 +19,7 @@ itself is defined using CDSN like the famous M.C. Escher drawing of two hands.
 A more typical language syntax consists of a set of _rule definitions_, _regular
 expression patterns_, and _fragment expression patterns_ captured in a
 `syntax.cdsn` file as demonstrated
-[here](https://github.com/bali-nebula/go-bali-documents/blob/main/v3/syntax.cdsn).
+[here](https://github.com/bali-nebula/go-document-notation/blob/main/v3/syntax.cdsn).
 
 The following diagram demonstrates how the key components of this project
 interact to parse, validate and format a language syntax captured in a

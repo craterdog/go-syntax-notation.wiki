@@ -31,13 +31,14 @@ interact to parse, validate and format a language syntax captured in a
 Rule definitions are used by a
 [parser](https://en.wikipedia.org/wiki/Parsing#Parser)
 when parsing a stream of tokens—each associated with a particular regular
-expression pattern.  Each rule name begins with an _uppercase_ letter.  The rule
-definition itself may specify the names of specific regular expression patterns
-or of other rules.  The matching of rules by the parser is done in the order the
-rules are listed in the CDSN syntax file.
+expression pattern.  Each rule name begins with an _uppercase_ letter with
+`CamelCase` for the remaining letters.  The rule definition itself may specify
+the names of specific regular expression patterns or of other rules.  The
+matching of rules by the parser is done in the order the rules are listed in the
+CDSN syntax file (typically `syntax.cdsn`).
 
-Rule definitions may be either single (inline) definitions or multiline
-(multiple choice) definitions where each choice references a single rule name,
+Each rule definitions must be either a single (inline) definition or a multiline
+(multiple choice) definition where each choice references a single rule name,
 expression name, or literal string.  For example:
 ```
 $Collection: "[" Item* "]"  ! An inline definition.
@@ -79,13 +80,13 @@ Sometimes, however, it may be useful to allow newline tokens in a language
 grammar, but this must be done **very** carefully.  Each newline specified in a
 grammar rule definition must follow a delimiter token in the token stream.
 
-This approach is useful for defining multiline lists or procedures without the
-need for a comma or semicolon token separating each line.  The example links
-listed in the side bar in the upper right corner [↗️](Home) of this page
-demonstrate how to do this.
+This approach is useful for dealing with languages like Go that are not
+completely "context-free" and require a newline separating two parts of a rule.
+The example links listed in the side bar in the upper right corner [↗️](Home) of
+this page demonstrate an example of this.
 
-Most of the types of terms within an inline rule definition—with the exception
-of literal strings—can be constrained by one of the following cardinalities:
+Each term within an inline rule definition can be constrained by one of the
+following cardinalities:
  * `term{M}` - Exactly M instances of the specified term.
  * `term{M..N}` - M to N instances of the specified term.
  * `term{M..}` - M or more instances of the specified term.
@@ -103,47 +104,56 @@ $Catalog: "[" Association+ "]"  ! This IS allowed.
 
 $Association: symbol ":" Value  ! This rule has been factored out.
 ```
-The approach makes a language specification easier to read and the parser
+The approach makes the language specification easier to read, and the parser
 implementation for it simpler and faster.
 
 ### Expression Patterns
 Regular expression patterns are used by a
 [scanner](https://en.wikipedia.org/wiki/Lexical_analysis)—that scans the source
 text—to generate a stream of tokens which are then processed by the parser. Each
-regular expression name begins with a _lowercase_ letter.  The syntax used by
-CDSN for specifying regular expression patterns is a greatly simplified version
-of the commonly used definition stated
+regular expression name begins with a _lowercase_ letter with `camelCase` for
+the remaining letters.  The syntax used by CDSN for specifying regular
+expression patterns is a greatly simplified version of the commonly used
+definition stated
 [here](https://en.wikipedia.org/wiki/Regular_expression).
 
 Here are some typical examples:
 ```
-$angle: '~' ('0' | amplitude | "pi" | 'π' | "tau" | 'τ')
+$angle: '~' ('0' | AMPLITUDE)
 
-$quote: '"' character* '"'
+$quote: '"' CHARACTER* '"'
 
-$character: ESCAPE | ~['"' CONTROL]
+$note: "! " ~[CONTROL]*
 
 ```
-Notice that unlike a rule definition, a regular expression pattern may contain
-parentheses denoting precedence and a "|" character for separating alternatives.
+⚠️  Notice that unlike a rule definition, a regular expression pattern may
+contain parentheses denoting precedence and a "|" character for separating
+alternatives.  A tilda in front of square brackets denotes any characters
+*except* those defined within the brackets:
+```
+    ~['a'..'z' '0'..'9'] instead of the traditional [^a-z0-9]
+```
+This representation is more intuitive and easier to read than the traditional
+notation.
 
 A regular expression pattern cannot specify the name of a rule within its
 pattern—but may specify the names of other regular expressions, quoted text
-strings or glyph characters, or any of the _intrinsic_ character types.
-
-The following intrinsic character types are supported:
+strings or glyph characters.  An expression may also contain any of the
+_intrinsic_ character types:
  * `ANY` - Any language specific character.
+ * `CONTROL` - Any environment specific (non-printable) control character.
+ * `DIGIT` - Any language specific digit.
+ * `EOL` - The environment specific end-of-line character.
  * `LOWER` - Any language specific lowercase character.
  * `UPPER` - Any language specific uppercase character.
- * `DIGIT` - Any language specific digit.
- * `CONTROL` - Any environment specific (non-printable) control character.
- * `EOL` - The environment specific end-of-line character.
+
+Each intrinsic character type name is all capital letters.
 
 Regular expression patterns cannot be recursive.  The scanning of a pattern is
 _greedy_ and will match as many repeated token types as possible, unless the
-pattern contains the `ANY` intrinsic character type.  Spaces within a regular
-expression pattern are considered part of the regular expression and are _not_
-ignored.
+pattern contains the `ANY` intrinsic character type in which it matches the
+shortest possible match.  Spaces within a regular expression pattern are
+considered part of the regular expression and are _not_ ignored.
 
 Square brackets are used to enclose a _filtered_ set of allowed characters or
 ranges of characters.  A "~" prefix may be prepended to a filtered set stating
@@ -151,9 +161,9 @@ that those characters should instead be excluded rather than included in the
 pattern.
 
 ### Expression Fragments
-Often the same part of a regular expression is used in multiple regular
-expressions.  When this happens it is better to separate out that fragment of
-the expressions into its own definition.  Each expression fragment name is all
+Often the same fragment of a regular expression is used in multiple regular
+expressions.  When this happens it is better to separate out the fragment
+expression into its own definition.  Each expression fragment name is all
 _uppercase_ letters, just like the names of intrinsic expressions.  And like the
 intrinsic expressions they cannot be used in rule definitions, only in other
 expression definitions.
@@ -169,40 +179,22 @@ $ESCAPE: '\' (UNICODE | ['a' 'b' 'f' 'n' 'r' 't' 'v' '"' '\'])
 $UNICODE: ('x' BASE16{2}) | ('u' BASE16{4}) | ('U' BASE16{8})
 
 ```
-Note that expression patterns and expression fragments are actually defined in
-separate sections of the `syntax.cdsn` file, but shown together in the example
-to make it easier to follow.
+In this example, `CONTROL` is an intrinsic character type and the rest of the
+all uppercase names are for fragment expressions.
+
+⚠️  Note that expression patterns and expression fragments are actually defined
+in separate sections of the `syntax.cdsn` file, but shown together in the
+example to make it easier to follow.
 
 ### Getting Started
 Before you can take advantage of any automatic code generation you will need to
 define a `syntax.cdsn` file containing the syntax definition for your language.
 
-Once you have defined your syntax definition in a `syntax.cdsn` file, this
-project can be used to parse, validate and reformat it.
-
-Start with the following code to get going:
-```go
-import (
-    uti "github.com/craterdog/go-missing-utilities/v7"
-    not "github.com/craterdog/go-syntax-notation/v7"
-)
-
-// Read in the language syntax.
-var syntaxFile = "./syntax.cdsn"
-var source = uti.ReadFile(syntaxFile)
-
-// Parse the language syntax into its abstract syntax tree (AST).
-var syntax = not.ParseSource(source)
-
-// Validate the syntax tree.
-not.ValidateSyntax(syntax)
-
-// Format the syntax tree.
-source = not.FormatSyntax(syntax)
-
-// Write back out the canonically formatted syntax.
-uti.WriteFile(syntaxFile, source)
-```
+Once you have defined your syntax definition in a `syntax.cdsn` file, you can
+generate an entire working Go project using the `go-development-tools`
+command-line programs defined
+[here](https://github.com/craterdog/go-development-tools/wiki).
+This project can be used to parse, validate and reformat the `syntax.cdsn` file.
 
 To view examples of formal language grammars defined using CDSN—including CDSN
 itself—click on links listed in the side bar in the upper right corner [↗️](Home)

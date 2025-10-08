@@ -189,16 +189,15 @@ example to make it easier to follow.
 ### Getting Started
 Before you can take advantage of any automatic code generation you will need to
 define a `syntax.cdsn` file containing the syntax definition for your language.
+To view examples of formal language grammars defined using CDSN—including CDSN
+itself—click on links listed in the side bar in the upper right corner [↗️](Home)
+of this page.
 
 Once you have defined your syntax definition in a `syntax.cdsn` file, you can
 generate an entire working Go project using the `go-development-tools`
 command-line programs defined
 [here](https://github.com/craterdog/go-development-tools/wiki).
 This project can be used to parse, validate and reformat the `syntax.cdsn` file.
-
-To view examples of formal language grammars defined using CDSN—including CDSN
-itself—click on links listed in the side bar in the upper right corner [↗️](Home)
-of this page.
 
 ### Under the Covers
 The package structure for this `github` project is as follows:

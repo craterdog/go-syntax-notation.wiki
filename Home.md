@@ -1,8 +1,8 @@
 <img src="https://craterdog.com/images/CraterDog.png" width="30%">
 
 ### Overview
-When defining a programming language a developer often uses a formal
-meta-language that captures the rules for writing code using the programming
+When defining a new programming language a developer often uses a formal
+meta-language that captures the rules for writing code using the new programming
 language.  Traditionally, this formal meta-language has been something like
 [Extended Backus-Naur Form (EBNF)](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form)
 for the grammatical rule definitions and
@@ -10,15 +10,15 @@ for the grammatical rule definitions and
 for the primitive token definitions.
 
 This `github` project combines simplified versions of these two representations
-into the _Crater Dog Syntax Notation™_ (CDSN) along with classes that can be
+into the _Crater Dog Syntax Notation™_ (CDSN) along with Go classes that can be
 used to parse, validate and reformat language grammars defined using CDSN.  CDSN
 itself is defined using CDSN like the famous M.C. Escher drawing of two hands.
 
 <img src="https://raw.githubusercontent.com/wiki/craterdog/go-syntax-notation/docs/images/TwoHands.jpg" width="60%"><p>
 
 A more typical language syntax consists of a set of _rule definitions_, _regular
-expression patterns_, and _fragment expression patterns_ captured in a
-`syntax.cdsn` file as demonstrated
+expressions_, and _fragment expressions_ captured in a `syntax.cdsn` file as
+demonstrated
 [here](https://github.com/bali-nebula/go-document-notation/blob/main/v3/syntax.cdsn).
 
 The following diagram demonstrates how the key components of this project
@@ -80,10 +80,11 @@ Sometimes, however, it may be useful to allow newline tokens in a language
 grammar, but this must be done **very** carefully.  Each newline specified in a
 grammar rule definition must follow a delimiter token in the token stream.
 
-This approach is useful for dealing with languages like Go that are not
-completely "context-free" and require a newline separating two parts of a rule.
-The example links listed in the side bar in the upper right corner [↗️](Home) of
-this page demonstrate an example of this.
+⚠️  This approach is useful for dealing with languages like Go that are not
+completely "context-free" and require a newline separating two parts of certain
+rules.  The [Go Class Model Notation](https://github.com/craterdog/go-class-model/blob/main/v8/syntax.cdsn)
+link listed in the side bar in the upper right corner [↗️](Home) of this page
+demonstrates this.
 
 Each term within an inline rule definition can be constrained by one of the
 following cardinalities:
@@ -107,8 +108,8 @@ $Association: symbol ":" Value  ! This rule has been factored out.
 The approach makes the language specification easier to read, and the parser
 implementation for it simpler and faster.
 
-### Expression Patterns
-Regular expression patterns are used by a
+### Regular Expressions
+Regular expressions are used by a
 [scanner](https://en.wikipedia.org/wiki/Lexical_analysis)—that scans the source
 text—to generate a stream of tokens which are then processed by the parser. Each
 regular expression name begins with a _lowercase_ letter with `camelCase` for
@@ -160,10 +161,10 @@ ranges of characters.  A "~" prefix may be prepended to a filtered set stating
 that those characters should instead be excluded rather than included in the
 pattern.
 
-### Expression Fragments
+### Fragment Expressions
 Often the same fragment of a regular expression is used in multiple regular
 expressions.  When this happens it is better to separate out the fragment
-expression into its own definition.  Each expression fragment name is all
+expression into its own definition.  Each fragment expression name is all
 _uppercase_ letters, just like the names of intrinsic expressions.  And like the
 intrinsic expressions they cannot be used in rule definitions, only in other
 expression definitions.
@@ -182,7 +183,7 @@ $UNICODE: ('x' BASE16{2}) | ('u' BASE16{4}) | ('U' BASE16{8})
 In this example, `CONTROL` is an intrinsic character type and the rest of the
 all uppercase names are for fragment expressions.
 
-⚠️  Note that expression patterns and expression fragments are actually defined
+⚠️  Note that regular expressions and fragment expressions are actually defined
 in separate sections of the `syntax.cdsn` file, but shown together in the
 example to make it easier to follow.
 
